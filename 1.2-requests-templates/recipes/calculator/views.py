@@ -28,3 +28,22 @@ DATA = {
 #     'ингредиент2': количество2,
 #   }
 # }
+
+def get_recipe_index(request):
+    recipies = list(DATA.keys())
+    return render(request, 'calculator/index.html', context={'recipes': recipies})
+
+def get_recipe(request, recipe_name):
+    servings = int(request.GET.get('servings', 1))
+    base_recipe = DATA[recipe_name]
+    scaled_recipe = {
+        ingredient: amount * servings
+        for ingredient, amount in base_recipe.items()
+    }
+
+    context = {
+        'recipe': scaled_recipe,
+        'recipe_name': recipe_name,
+        'servings': servings,
+    }
+    return render(request, 'calculator/index.html', context)

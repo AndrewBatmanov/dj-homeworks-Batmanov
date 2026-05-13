@@ -1,14 +1,42 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html>
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <title>Рецепты</title>
 </head>
 <body>
-{% for ingredient, amount in recipe.items %}
-    <p>{{ ingredient }}: {{ amount }}</p>
-{% empty %}
-    <p>Такого рецепта не знаю :(</p>
-{% endfor %}
+    {% if recipe %}
+        <!-- Страница конкретного рецепта -->
+        <h1>Ингредиенты для рецепта «{{ recipe_name }}»</h1>
+        <p>Количество порций: <strong>{{ servings }}</strong></p>
+
+        <!-- Форма для изменения количества порций -->
+        <form method="get" action="">
+            <label for="servings">Порций:</label>
+            <input type="number" id="servings" name="servings" min="1" value="{{ servings }}">
+            <button type="submit">Пересчитать</button>
+        </form>
+
+        <ul>
+            {% for ingredient, amount in recipe.items %}
+                <li>{{ ingredient }}: {{ amount }}</li>
+            {% endfor %}
+        </ul>
+        <p><a href="{% url 'recipe_index' %}">← К списку рецептов</a></p>
+    {% else %}
+        <!-- Главная страница со списком -->
+        <h1>Доступные рецепты</h1>
+        {% if recipes %}
+            <ul>
+                {% for name in recipes %}
+                    <li>
+                        <a href="{% url 'recipe_detail' recipe_name=name %}">{{ name }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Нет ни одного рецепта.</p>
+        {% endif %}
+    {% endif %}
 </body>
 </html>

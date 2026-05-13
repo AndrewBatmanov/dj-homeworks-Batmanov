@@ -15,7 +15,11 @@ Including another URLconf
 """
 
 from django.urls import path
+from calculator import views
+
 
 urlpatterns = [
     # здесь зарегистрируйте вашу view-функцию
+    path('', views.get_recipe_index, name='recipe_index'),
+    path('<str:recipe_name>/', views.get_recipe, name='recipe_detail'),
 ]
